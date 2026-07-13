@@ -1,0 +1,23 @@
+# 1. Standard LTS node image (choti aur secure)
+FROM node:20-alpine
+
+# 2. Working directory set karein
+WORKDIR /task
+
+# 3. Environment variable (Port definition)
+ENV PORT=5000
+
+# 4. Pehle sirf package files copy karein (For layer caching)
+COPY package.json package-lock.json ./
+
+# 5. Build ke waqt dependencies install karein (RUN use hoga, CMD nahi)
+RUN npm install
+
+# 6. Baki ka poora source code copy karein
+COPY . .
+
+# 7. Document network port
+EXPOSE 5000
+
+# 8. Container start hote hi application chalane ki final command
+CMD ["npm", "start"]

@@ -1,0 +1,15 @@
+# Sensitive environment variables
+.env
+.env.local
+.env.development
+.env.production
+
+# Dependencies (Heavy folders)
+node_modules/
+dist/
+build/
+
+# Docker & OS junk
+.DS_Store
+*.log
+.docker/

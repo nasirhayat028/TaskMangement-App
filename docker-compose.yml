@@ -1,0 +1,46 @@
+services:
+  # ==========================================
+  # BACKEND SERVICE
+  # ==========================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dockerfile
+    container_name: task-backend-container
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=development
+    volumes:
+      - ./backend:/task
+      - /task/node_modules
+    networks:
+      - app-network
+
+  # ==========================================
+  # FRONTEND SERVICE (Vite + React)
+  # ==========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: dockerfile
+    container_name: task-frontend-container
+    ports:
+      - "5173:5173"
+    environment:
+      - PORT=5173
+    # Vite hot-reloading (live changes) ke liye volumes lazmi hain
+    volumes:
+      - ./frontend:/task
+      - /task/node_modules
+    # Backend se pehle frontend start nahi hoga
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+# Code communication aur security ke liye internal network definition
+networks:
+  app-network:
+    driver: bridge
